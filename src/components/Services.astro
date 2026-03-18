@@ -1,0 +1,209 @@
+---
+const services = [
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.81 19.79 19.79 0 0 1 1.62 1.18 2 2 0 0 1 3.62 0h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 7.91a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+    color: '#25D366',
+    glow: 'rgba(37,211,102,0.2)',
+    title: 'Ventas automáticas por WhatsApp',
+    desc: 'Flujos completos de compra, desde el primer mensaje hasta el pago y post-venta. El cliente recibe atención personalizada las 24 horas sin que tú intervengas.',
+    features: ['Catálogo interactivo', 'Cotizaciones automáticas', 'Links de pago', 'Seguimiento post-venta'],
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>`,
+    color: '#7C3AED',
+    glow: 'rgba(124,58,237,0.2)',
+    title: 'IA conversacional con memoria',
+    desc: 'Agentes de inteligencia artificial que recuerdan el contexto de cada cliente, aprenden de cada conversación y mejoran sus respuestas con el tiempo.',
+    features: ['Memoria de conversación', 'Personalización por cliente', 'Multilenguaje', 'Aprendizaje continuo'],
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+    color: '#06B6D4',
+    glow: 'rgba(6,182,212,0.2)',
+    title: 'Atención multicanal integrada',
+    desc: 'Un solo flujo que conecta WhatsApp, Instagram, Telegram, email y más. Todos los mensajes centralizados y respondidos automáticamente.',
+    features: ['WhatsApp Business', 'Instagram DM', 'Telegram', 'Email + CRM'],
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    color: '#F59E0B',
+    glow: 'rgba(245,158,11,0.2)',
+    title: 'Flujos empresariales complejos',
+    desc: 'Automatizamos procesos internos: gestión de leads, notificaciones a equipos, actualización de bases de datos y reportes automáticos.',
+    features: ['Gestión de leads', 'Notificaciones en tiempo real', 'Integración con CRM', 'Reportes automáticos'],
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>`,
+    color: '#EC4899',
+    glow: 'rgba(236,72,153,0.2)',
+    title: 'Asesoría y soporte automático',
+    desc: 'Bots de asesoría que conocen tu producto a profundidad. Responden preguntas técnicas, comparan opciones y guían al cliente hacia la mejor decisión.',
+    features: ['Base de conocimiento IA', 'Comparativas de productos', 'FAQ inteligente', 'Escalado a humano'],
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+    color: '#8B5CF6',
+    glow: 'rgba(139,92,246,0.2)',
+    title: 'Analytics e inteligencia',
+    desc: 'Dashboards en tiempo real con métricas de conversación, tasas de conversión, puntos de abandono y reportes automáticos para tomar decisiones.',
+    features: ['Dashboard en tiempo real', 'Embudos de conversión', 'Análisis de sentimiento', 'Alertas automáticas'],
+  },
+];
+---
+
+<section class="section" id="servicios">
+  <div class="grid-bg"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="services-header fade-up">
+      <span class="badge">Nuestros servicios</span>
+      <h2 class="section-title" style="margin: 20px 0 16px;">
+        Todo lo que tu empresa<br>
+        <span class="grad-text">necesita automatizado</span>
+      </h2>
+      <p class="section-subtitle">
+        Desde una respuesta automática hasta un flujo completo de ventas y post-venta.
+        Diseñamos soluciones a medida para cada tipo de negocio.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="services-grid" id="servicesGrid">
+      {services.map((s, i) => (
+        <article class="service-card card fade-up" data-index={i}>
+          <div class="service-icon-wrap" style={`--card-color: ${s.color}; --card-glow: ${s.glow};`}>
+            <div class="service-icon" set:html={s.icon} />
+          </div>
+          <h3 class="service-title">{s.title}</h3>
+          <p class="service-desc">{s.desc}</p>
+          <ul class="service-features">
+            {s.features.map(f => (
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-header {
+    text-align: center;
+    margin-bottom: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--card-color, #7C3AED), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--card-glow, rgba(124,58,237,0.12));
+    filter: blur(40px);
+    pointer-events: none;
+    transition: opacity 0.4s;
+    opacity: 0;
+  }
+
+  .service-card:hover::after { opacity: 1; }
+
+  .service-icon-wrap {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--card-color);
+    transition: box-shadow 0.3s, background 0.3s;
+    flex-shrink: 0;
+  }
+
+  .service-card:hover .service-icon-wrap {
+    background: var(--card-glow);
+    box-shadow: 0 0 20px var(--card-glow);
+  }
+
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .service-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .service-features li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .service-features li svg {
+    color: var(--card-color, #7C3AED);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { padding: 24px; }
+  }
+</style>

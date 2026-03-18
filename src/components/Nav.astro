@@ -1,0 +1,200 @@
+---
+---
+<nav id="navbar" class="navbar">
+  <div class="nav-inner container">
+    <a href="#" class="nav-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+        <path d="M8 16 L13 10 L18 16 L13 22 Z" fill="#C4B5FD"/>
+        <path d="M14 16 L20 10 L24 16 L20 22 Z" fill="white" opacity="0.9"/>
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+            <stop offset="0%" stop-color="#7C3AED"/>
+            <stop offset="100%" stop-color="#4F46E5"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="logo-text">AutoFlow<span class="logo-ai">AI</span></span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#servicios" class="nav-link">Servicios</a></li>
+      <li><a href="#como-funciona" class="nav-link">Cómo funciona</a></li>
+      <li><a href="#demo-whatsapp" class="nav-link">Demo WhatsApp</a></li>
+      <li><a href="#tecnologias" class="nav-link">Tecnologías</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="#contacto" class="btn-primary nav-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.81 19.79 19.79 0 0 1 1.62 1.18 2 2 0 0 1 3.62 0h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 7.91a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        Hablemos
+      </a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#servicios" class="mobile-link">Servicios</a></li>
+      <li><a href="#como-funciona" class="mobile-link">Cómo funciona</a></li>
+      <li><a href="#demo-whatsapp" class="mobile-link">Demo WhatsApp</a></li>
+      <li><a href="#tecnologias" class="mobile-link">Tecnologías</a></li>
+      <li><a href="#contacto" class="mobile-link mobile-cta">Hablemos</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: background 0.4s, box-shadow 0.4s;
+    padding: 0;
+  }
+
+  .navbar.scrolled {
+    background: rgba(5, 5, 8, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 1px 0 rgba(124, 58, 237, 0.2);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    gap: 24px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .logo-ai {
+    color: var(--violet-bright);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0 auto;
+  }
+
+  .nav-link {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+    background: rgba(124, 58, 237, 0.1);
+  }
+
+  .nav-btn {
+    padding: 10px 20px;
+    font-size: 0.875rem;
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    cursor: pointer;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  .mobile-menu {
+    display: none;
+    padding: 16px 24px 24px;
+    background: rgba(5, 5, 8, 0.95);
+    backdrop-filter: blur(20px);
+  }
+
+  .mobile-menu.open { display: block; }
+
+  .mobile-menu ul { list-style: none; }
+  .mobile-link {
+    display: block;
+    padding: 14px 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+    transition: color 0.2s;
+  }
+  .mobile-link:hover { color: var(--text); }
+  .mobile-cta {
+    margin-top: 16px;
+    color: var(--violet-bright);
+    border-bottom: none;
+    font-weight: 700;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-toggle { display: flex; }
+  }
+</style>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      navbar?.classList.add('scrolled');
+    } else {
+      navbar?.classList.remove('scrolled');
+    }
+  });
+
+  navToggle?.addEventListener('click', () => {
+    navToggle.classList.toggle('open');
+    mobileMenu?.classList.toggle('open');
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navToggle?.classList.remove('open');
+      mobileMenu?.classList.remove('open');
+    });
+  });
+</script>

@@ -1,0 +1,182 @@
+---
+const techs = [
+  { name: 'n8n', desc: 'Motor de automatización', color: '#EA4B71' },
+  { name: 'OpenAI', desc: 'GPT-4 / GPT-4o', color: '#74AA9C' },
+  { name: 'WhatsApp', desc: 'Business API oficial', color: '#25D366' },
+  { name: 'Anthropic', desc: 'Claude AI', color: '#C96442' },
+  { name: 'Telegram', desc: 'Bot API', color: '#2AABEE' },
+  { name: 'Stripe', desc: 'Pagos online', color: '#635BFF' },
+  { name: 'Supabase', desc: 'Base de datos', color: '#3ECF8E' },
+  { name: 'Make', desc: 'Integromat flows', color: '#6D00CC' },
+  { name: 'Notion', desc: 'Gestión de datos', color: '#ffffff' },
+  { name: 'HubSpot', desc: 'CRM integrado', color: '#FF7A59' },
+  { name: 'Airtable', desc: 'Base de datos visual', color: '#FCB400' },
+  { name: 'Slack', desc: 'Notificaciones equipo', color: '#4A154B' },
+];
+---
+
+<section class="section tech-section" id="tecnologias">
+  <div class="container">
+    <div class="tech-header fade-up">
+      <span class="badge badge-cyan">Stack tecnológico</span>
+      <h2 class="section-title" style="margin: 20px 0 16px;">
+        Conectamos con<br>
+        <span class="grad-text">todas tus herramientas</span>
+      </h2>
+      <p class="section-subtitle">
+        Más de 400 integraciones disponibles. Si tu empresa ya usa una herramienta, la conectamos al flujo automático.
+      </p>
+    </div>
+
+    <!-- Tech grid -->
+    <div class="tech-grid" id="techGrid">
+      {techs.map((t, i) => (
+        <div class="tech-card card fade-up" style={`--t-color: ${t.color};`} data-index={i}>
+          <div class="tech-initial" style={`background: ${t.color}22; color: ${t.color};`}>
+            {t.name.charAt(0)}
+          </div>
+          <div class="tech-info">
+            <span class="tech-name">{t.name}</span>
+            <span class="tech-desc">{t.desc}</span>
+          </div>
+          <div class="tech-glow"></div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom message -->
+    <div class="tech-more fade-up">
+      <p>Y más de <strong>400+ integraciones</strong> disponibles. ¿No ves tu herramienta? Probablemente también la integramos.</p>
+      <a href="#contacto" class="btn-ghost">Consultar integraciones →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tech-section {
+    background: var(--bg-3);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .tech-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--violet), transparent);
+    opacity: 0.5;
+  }
+
+  .tech-header {
+    text-align: center;
+    margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .tech-card {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tech-card:hover {
+    border-color: var(--t-color, var(--violet));
+    box-shadow: 0 0 20px color-mix(in srgb, var(--t-color, #7C3AED) 20%, transparent);
+  }
+
+  .tech-glow {
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--t-color, #7C3AED) 15%, transparent);
+    filter: blur(30px);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .tech-card:hover .tech-glow { opacity: 1; }
+
+  .tech-initial {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .tech-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .tech-name {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .tech-desc {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Bottom */
+  .tech-more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 32px;
+  }
+
+  .tech-more p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 500px;
+  }
+
+  .tech-more strong { color: var(--text); }
+
+  @media (max-width: 900px) {
+    .tech-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    .tech-grid { grid-template-columns: repeat(2, 1fr); }
+    .tech-more { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 400px) {
+    .tech-grid { grid-template-columns: 1fr; }
+  }
+</style>

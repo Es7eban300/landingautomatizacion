@@ -1,0 +1,586 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import WhatsAppDemo from '../components/WhatsAppDemo.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Technologies from '../components/Technologies.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Nav />
+  <main>
+    <Hero />
+    <Services />
+    <WhatsAppDemo />
+    <HowItWorks />
+    <Technologies />
+    <Testimonials />
+    <CTA />
+  </main>
+  <Footer />
+</Layout>
+
+<!-- GSAP Master Animation Controller -->
+<script>
+  // Wait for GSAP to be ready (loaded via CDN in Layout)
+  window.addEventListener('load', () => {
+    // @ts-ignore
+    const { gsap, ScrollTrigger } = window;
+    if (!gsap || !ScrollTrigger) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const isMobile = window.matchMedia('(max-width: 700px)').matches;
+
+    const splitIntoChars = (element: HTMLElement | null) => {
+      if (!element) return [] as HTMLElement[];
+
+      if (element.dataset.splitReady === 'true') {
+        return Array.from(element.querySelectorAll('.char-chunk')) as HTMLElement[];
+      }
+
+      const rawText = (element.textContent || '').trim();
+      if (!rawText) return [] as HTMLElement[];
+
+      const words = rawText.split(/\s+/);
+      const fragment = document.createDocumentFragment();
+      const chars: HTMLElement[] = [];
+
+      words.forEach((word, wordIndex) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'word-chunk';
+        wordSpan.style.display = 'inline-block';
+        wordSpan.style.whiteSpace = 'nowrap';
+
+        Array.from(word).forEach((character) => {
+          const charSpan = document.createElement('span');
+          charSpan.className = 'char-chunk';
+          charSpan.textContent = character;
+          charSpan.style.display = 'inline-block';
+          charSpan.style.willChange = 'transform, opacity';
+          wordSpan.appendChild(charSpan);
+          chars.push(charSpan);
+        });
+
+        fragment.appendChild(wordSpan);
+        if (wordIndex < words.length - 1) {
+          fragment.appendChild(document.createTextNode(' '));
+        }
+      });
+
+      element.textContent = '';
+      element.appendChild(fragment);
+      element.dataset.splitReady = 'true';
+      return chars;
+    };
+
+    // Respect reduced motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      document.querySelectorAll('.fade-up').forEach((el) => {
+        (el as HTMLElement).style.opacity = '1';
+        (el as HTMLElement).style.transform = 'none';
+      });
+      document.querySelectorAll('.wa-fab-wrap').forEach((el) => {
+        (el as HTMLElement).style.opacity = '1';
+        (el as HTMLElement).style.transform = 'none';
+      });
+      return;
+    }
+
+    if (isMobile) {
+      gsap.set(
+        ['#heroBadge', '#heroLine1', '#heroLine2', '#heroLine3', '#heroDesc', '#heroActions', '#heroStats', '#scrollIndicator'],
+        { opacity: 1, clearProps: 'transform,filter' }
+      );
+
+      document.querySelectorAll('.stat-num').forEach((el) => {
+        const target = parseInt(el.getAttribute('data-count') || '0', 10);
+        el.textContent = target.toString();
+      });
+    } else {
+      const heroSplitLineSelectors = ['#heroLine1', '#heroLine3'];
+      const heroLineChars = heroSplitLineSelectors.map((selector) =>
+        splitIntoChars(document.querySelector(selector) as HTMLElement | null)
+      );
+      const heroChars = heroLineChars.flat();
+      const heroAccentLine = document.querySelector('#heroLine2') as HTMLElement | null;
+
+      /* =============================================
+         HERO ANIMATIONS
+      ============================================= */
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      heroTl.fromTo(
+        '#heroBadge',
+        { y: 34, opacity: 0, scale: 0.92 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.75 }
+      );
+
+      if (heroChars.length) {
+        heroTl.fromTo(
+          heroChars,
+          { yPercent: 130, rotateX: -75, opacity: 0, transformOrigin: '50% 100%' },
+          {
+            yPercent: 0,
+            rotateX: 0,
+            opacity: 1,
+            duration: 0.85,
+            stagger: { each: 0.015, from: 'start' },
+            ease: 'back.out(1.35)',
+          },
+          '-=0.35'
+        );
+
+        heroTl.fromTo(
+          '#heroLine2',
+          { y: 52, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.72, ease: 'power3.out' },
+          '-=0.58'
+        );
+      } else {
+        heroTl.fromTo(
+          ['#heroLine1', '#heroLine2', '#heroLine3'],
+          { y: 60, opacity: 0, skewY: 3 },
+          { y: 0, opacity: 1, skewY: 0, duration: 0.8, stagger: 0.1 },
+          '-=0.3'
+        );
+      }
+
+      heroTl
+        .fromTo('#heroDesc', { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65 }, '-=0.45')
+        .fromTo('#heroActions', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 }, '-=0.35')
+        .fromTo('#heroStats', { y: 36, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.65 }, '-=0.2')
+        .fromTo('#scrollIndicator', { opacity: 0 }, { opacity: 1, duration: 0.5 }, '-=0.1');
+
+      if (heroAccentLine) {
+        gsap.to(heroAccentLine, {
+          yPercent: -4,
+          duration: 2.2,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+        });
+      }
+
+      /* =============================================
+         COUNTER ANIMATION (hero stats)
+      ============================================= */
+      document.querySelectorAll('.stat-num').forEach((el) => {
+        const target = parseInt(el.getAttribute('data-count') || '0', 10);
+        gsap.to({ val: 0 }, {
+          val: target,
+          duration: 2,
+          delay: 1.35,
+          ease: 'power2.out',
+          onUpdate: function() {
+            el.textContent = Math.round(this.targets()[0].val).toString();
+          },
+        });
+      });
+
+      /* =============================================
+         FLOATING ELEMENTS + PARALLAX
+      ============================================= */
+      gsap.to('.hero-blob-1', { x: 40, y: 20, duration: 8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.to('.hero-blob-2', { x: -30, y: 40, duration: 10, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2 });
+      gsap.to('.hero-blob-3', { x: 50, y: -30, duration: 12, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1 });
+    }
+
+    gsap.utils.toArray('.section').forEach((section) => {
+      const blobs = (section as HTMLElement).querySelectorAll('.glow-blob');
+      if (!blobs.length) return;
+      gsap.to(blobs, {
+        yPercent: -18,
+        xPercent: 6,
+        ease: 'none',
+        stagger: 0.14,
+        scrollTrigger: {
+          trigger: section as Element,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.1,
+        },
+      });
+    });
+
+    /* =============================================
+       SECTION TITLE TEXT PLAY
+    ============================================= */
+    document.querySelectorAll('.section-title .grad-text, .section-title .grad-text-green').forEach((titlePart) => {
+      const chars = splitIntoChars(titlePart as HTMLElement);
+      if (!chars.length) return;
+
+      gsap.fromTo(chars,
+        { yPercent: 130, opacity: 0, rotate: 7 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          rotate: 0,
+          duration: 0.75,
+          stagger: 0.02,
+          ease: 'back.out(1.6)',
+          scrollTrigger: {
+            trigger: titlePart as Element,
+            start: 'top 90%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+    });
+
+    /* =============================================
+       SCROLL-TRIGGERED: Generic fade-up elements
+    ============================================= */
+    ScrollTrigger.batch('.fade-up:not(#heroBadge):not(#heroTitle):not(#heroDesc):not(#heroActions):not(#heroStats)', {
+      onEnter: (elements) => {
+        gsap.fromTo(elements,
+          { y: 50, opacity: 0, rotateX: 8 },
+          {
+            y: 0,
+            opacity: 1,
+            rotateX: 0,
+            duration: 0.75,
+            stagger: 0.1,
+            ease: 'power3.out',
+            overwrite: true,
+          }
+        );
+      },
+      start: 'top 88%',
+    });
+
+    /* =============================================
+       SERVICES: Stagger card reveal
+    ============================================= */
+    gsap.fromTo('.service-card',
+      { y: 60, opacity: 0, scale: 0.94 },
+      {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        duration: 0.65,
+        stagger: { amount: 0.85, from: 'start' },
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#servicesGrid',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse',
+        },
+      }
+    );
+
+    /* =============================================
+       WHATSAPP SECTION
+    ============================================= */
+    gsap.fromTo('.wa-phone-wrap',
+      { y: 70, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.75,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#demo-whatsapp',
+          start: 'top 78%',
+        },
+      }
+    );
+
+    gsap.fromTo('.wa-phone',
+      { scale: 0.86, opacity: 0.65, rotateY: -28, transformPerspective: 1200 },
+      {
+        scale: 1,
+        opacity: 1,
+        rotateY: 0,
+        duration: 1.1,
+        ease: 'back.out(1.25)',
+        scrollTrigger: {
+          trigger: '#demo-whatsapp',
+          start: 'top 76%',
+        },
+      }
+    );
+
+    gsap.fromTo('.phone-stat-1',
+      { x: -40, opacity: 0 },
+      {
+        x: 0,
+        opacity: 1,
+        duration: 0.6,
+        delay: 0.35,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#demo-whatsapp',
+          start: 'top 75%',
+        },
+      }
+    );
+
+    gsap.fromTo('.phone-stat-2',
+      { x: 40, opacity: 0 },
+      {
+        x: 0,
+        opacity: 1,
+        duration: 0.6,
+        delay: 0.55,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#demo-whatsapp',
+          start: 'top 75%',
+        },
+      }
+    );
+
+    gsap.fromTo('.wa-feature-item',
+      { x: -24, opacity: 0 },
+      {
+        x: 0,
+        opacity: 1,
+        duration: 0.65,
+        stagger: 0.12,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.wa-features',
+          start: 'top 86%',
+        },
+      }
+    );
+
+    /* =============================================
+       HOW IT WORKS: Steps animate one by one + line
+    ============================================= */
+    const hiwSteps = document.querySelectorAll('.hiw-step');
+
+    hiwSteps.forEach((step) => {
+      const isLeft = step.classList.contains('hiw-step-left');
+      const startState = isMobile
+        ? { y: 38, opacity: 0 }
+        : { x: isLeft ? -80 : 80, opacity: 0 };
+
+      gsap.fromTo(step,
+        startState,
+        {
+          x: 0,
+          y: 0,
+          opacity: 1,
+          duration: 0.72,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: step,
+            start: isMobile ? 'top 92%' : 'top 85%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+    });
+
+    ScrollTrigger.create({
+      trigger: '#hiwSteps',
+      start: isMobile ? 'top 82%' : 'top 70%',
+      end: isMobile ? 'bottom 15%' : 'bottom 30%',
+      onUpdate: (self) => {
+        const line = document.getElementById('hiwLineProgress');
+        if (line) {
+          line.style.height = `${self.progress * 100}%`;
+        }
+      },
+    });
+
+    /* =============================================
+       TECH + TESTIMONIALS
+    ============================================= */
+    gsap.fromTo('.tech-card',
+      { y: 42, opacity: 0, scale: 0.9 },
+      {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        duration: 0.55,
+        stagger: {
+          amount: 1,
+          grid: 'auto',
+          from: 'start',
+        },
+        ease: 'back.out(1.2)',
+        scrollTrigger: {
+          trigger: '#techGrid',
+          start: 'top 85%',
+        },
+      }
+    );
+
+    gsap.fromTo('.test-card',
+      { rotateX: 18, y: 56, opacity: 0 },
+      {
+        rotateX: 0,
+        y: 0,
+        opacity: 1,
+        duration: 0.75,
+        stagger: 0.15,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#testGrid',
+          start: 'top 85%',
+        },
+      }
+    );
+
+    /* =============================================
+       CTA
+    ============================================= */
+    const ctaTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#contacto',
+        start: 'top 80%',
+      },
+    });
+
+    ctaTl
+      .fromTo('.cta-title', { y: 60, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out' })
+      .fromTo('.cta-desc', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.4')
+      .fromTo('.cta-actions', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.3')
+      .fromTo('.cta-trust', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.2');
+
+    /* =============================================
+       HOVER effects: Card magnetic (desktop only)
+    ============================================= */
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('.service-card, .tech-card').forEach((card) => {
+        const el = card as HTMLElement;
+
+        el.addEventListener('mousemove', (e: MouseEvent) => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          const rotX = -(y / rect.height) * 6;
+          const rotY = (x / rect.width) * 6;
+
+          gsap.to(el, {
+            rotateX: rotX,
+            rotateY: rotY,
+            duration: 0.3,
+            ease: 'power1.out',
+            transformPerspective: 800,
+          });
+        });
+
+        el.addEventListener('mouseleave', () => {
+          gsap.to(el, {
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.5,
+            ease: 'elastic.out(1, 0.5)',
+          });
+        });
+      });
+    }
+
+    /* =============================================
+       SMOOTH ANCHOR SCROLLING
+    ============================================= */
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const href = (anchor as HTMLAnchorElement).getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        gsap.to(window, {
+          duration: 1.2,
+          scrollTo: { y: target, offsetY: 70 },
+          ease: 'power3.inOut',
+        });
+      });
+    });
+
+    /* =============================================
+       WhatsApp FAB button pulse
+    ============================================= */
+    gsap.fromTo('.wa-fab-wrap',
+      { autoAlpha: 0, scale: 0.6, y: 30 },
+      {
+        autoAlpha: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.62,
+        delay: 1.8,
+        ease: 'back.out(1.7)',
+      }
+    );
+
+    gsap.to('.wa-fab-pulse', {
+      scale: 2,
+      opacity: 0,
+      duration: 1.5,
+      repeat: -1,
+      ease: 'power2.out',
+    });
+  }); // end window.load
+</script>
+
+<!-- Floating WhatsApp Button -->
+<div class="wa-fab-wrap">
+  <div class="wa-fab-pulse"></div>
+  <a
+    href="https://wa.me/573113487525?text=Hola%20Esteban!%20Quiero%20saber%20más%20sobre%20automatización%20empresarial"
+    target="_blank"
+    rel="noopener"
+    class="wa-fab"
+    aria-label="Contactar por WhatsApp"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+<style>
+  /* WhatsApp FAB */
+  .wa-fab-wrap {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+    opacity: 0;
+  }
+
+  .wa-fab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    border-radius: 50%;
+    box-shadow: 0 8px 32px rgba(37, 211, 102, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    z-index: 2;
+  }
+
+  .wa-fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 40px rgba(37, 211, 102, 0.7);
+  }
+
+  .wa-fab-pulse {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(37, 211, 102, 0.4);
+    z-index: 1;
+    top: 0;
+    left: 0;
+  }
+
+  /* Make the wrap visible once JS runs */
+  .wa-fab-wrap {
+    opacity: 0;
+  }
+</style>
